@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FairtabCanvasLoader } from "@/components/three/fairtab-canvas-loader";
+import { DemoLoginButton } from "@/modules/auth/components/demo-login-button";
 
 export default function HomePage() {
   return (
@@ -61,11 +62,12 @@ export default function HomePage() {
               >
                 Crear cuenta gratis
               </Link>
+              <DemoLoginButton variant="hero" />
               <Link
                 href="/dashboard"
-                className="rounded-xl border border-border-subtle bg-surface/85 px-6 py-3 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:border-accent/50 hover:bg-surface-elevated"
+                className="rounded-xl border border-border-subtle bg-surface/85 px-5 py-3 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:border-accent/50 hover:bg-surface-elevated"
               >
-                Entrar a mis grupos
+                Mis grupos
               </Link>
             </div>
 

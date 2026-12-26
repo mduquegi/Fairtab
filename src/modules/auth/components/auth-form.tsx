@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn, signUp, useSession } from "@/modules/auth/client";
+import { DemoLoginButton } from "./demo-login-button";
 
 type AuthFormProps = {
   mode: "login" | "register";
@@ -300,7 +301,11 @@ export function AuthForm({ mode }: AuthFormProps) {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-ink-muted">
+      <div className="mt-6 border-t border-border-subtle pt-5">
+        <DemoLoginButton variant="compact" />
+      </div>
+
+      <p className="mt-5 text-center text-sm text-ink-muted">
         {isRegister ? "¿Ya tienes una cuenta?" : "¿Aún no tienes cuenta?"}{" "}
         <Link
           href={isRegister ? "/login" : "/register"}
