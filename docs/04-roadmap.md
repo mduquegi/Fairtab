@@ -27,10 +27,10 @@
 - [x] Proteger las rutas privadas (`/dashboard`) para que solo entren usuarios autenticados.
 
 ## Etapa 4: Núcleo Financiero — Grupos, Gastos y Suscripciones
-- [ ] Módulo de **Grupos**: crear grupo, ver mis grupos y unirse mediante código/link de invitación.
-- [ ] Función matemática segura de división en centavos (partes iguales con reparto del centavo sobrante y montos exactos) + pruebas rápidas.
-- [ ] Módulo de **Gastos únicos**: formulario validado con Zod + guardado con transacción (`prisma.$transaction`).
-- [ ] Módulo de **Suscripciones recurrentes**: registrar plantilla mensual/anual y generar su cobro en gastos.
+- [x] Módulo de **Grupos**: crear grupo, ver mis grupos y unirse mediante código/link de invitación.
+- [x] Función matemática segura de división en centavos (partes iguales con reparto del centavo sobrante y montos exactos) + pruebas rápidas.
+- [x] Módulo de **Gastos únicos**: formulario validado con Zod + guardado con transacción (`prisma.$transaction`).
+- [x] Módulo de **Suscripciones recurrentes**: registrar plantilla mensual/anual y generar su cobro en gastos.
 
 ## Etapa 5: Balances, Liquidaciones y Gráficas
 - [ ] Implementar el cálculo del **Balance Neto** por miembro dentro del grupo (*quién debe a quién*).
