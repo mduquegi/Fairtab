@@ -39,9 +39,9 @@
 
 ## Etapa 6: Experiencia 3D con Three.js (Landing Page estilo Oryzo)
 > *Nota de orden:* Construimos la escena 3D después de tener el motor funcional para que, al terminar la portada, el botón de entrada lleve directamente a una aplicación real y viva.
-- [ ] Instalar `three`, `@react-three/fiber` y `@react-three/drei`.
-- [ ] Construir escena 3D con iluminación cálida, materiales metálicos/mate e inercia suave.
-- [ ] Conectar la animación 3D con el *scroll* de la página (*scroll-driven storytelling*) y transición fluida hacia las secciones 2D.
+- [x] Instalar `three`, `@react-three/fiber` y `@react-three/drei`.
+- [x] Construir escena 3D con iluminación cálida, materiales metálicos/mate e inercia suave.
+- [x] Conectar la animación 3D con el *scroll* de la página (*scroll-driven storytelling*) y transición fluida hacia las secciones 2D.
 
 ## Etapa 7: Modo Demo en 1 Clic, Pulido y Despliegue
 - [ ] Crear script de datos de ejemplo (*seed*) y botón **"Probar Modo Demo"** sin registro para reclutadores.
