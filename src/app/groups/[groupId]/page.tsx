@@ -1,14 +1,23 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { formatCents } from "@/lib/currency";
 import { SignOutButton } from "@/modules/auth/components/sign-out-button";
 import { requireAuth } from "@/modules/auth/session";
+import { CategoryBreakdownChart } from "@/modules/expenses/components/category-breakdown-chart";
 import { ExpenseList } from "@/modules/expenses/components/expense-list";
 import { getGroupExpenses } from "@/modules/expenses/queries";
 import { EditGroupPanel } from "@/modules/groups/components/edit-group-panel";
 import { GroupActionTabs } from "@/modules/groups/components/group-action-tabs";
 import { InviteCard } from "@/modules/groups/components/invite-card";
 import { getGroupForMember } from "@/modules/groups/queries";
+import {
+  calculateMemberBalances,
+  simplifyDebts,
+} from "@/modules/settlements/balance-math";
+import { BalanceSummaryCards } from "@/modules/settlements/components/balance-summary-cards";
+import { DebtSettlementPanel } from "@/modules/settlements/components/debt-settlement-panel";
+import { getGroupSettlements } from "@/modules/settlements/queries";
 import { SubscriptionList } from "@/modules/subscriptions/components/subscription-list";
 import { getGroupSubscriptions } from "@/modules/subscriptions/queries";
 
@@ -31,15 +40,53 @@ async function GroupDetailContent({
   }
 
   const { group } = membership;
-  const [expenses, subscriptions] = await Promise.all([
+  const [expenses, subscriptions, settlements] = await Promise.all([
     getGroupExpenses(group.id),
     getGroupSubscriptions(group.id),
+    getGroupSettlements(group.id),
   ]);
 
   const memberOptions = group.members.map((m) => ({
     id: m.user.id,
     name: m.user.name,
   }));
+
+  const balances = calculateMemberBalances(
+    group.members.map((m) => ({ userId: m.user.id, name: m.user.name })),
+    expenses.map((e) => ({
+      paidById: e.paidBy.id,
+      amountCents: e.amountCents,
+      splits: e.splits.map((s) => ({
+        userId: s.user.id,
+        amountCents: s.amountCents,
+      })),
+    })),
+    settlements.map((s) => ({
+      fromUserId: s.fromUser.id,
+      toUserId: s.toUser.id,
+      amountCents: s.amountCents,
+    }))
+  );
+
+  const suggestedTransfers = simplifyDebts(balances);
+
+  const currentUserNetCents =
+    balances.find((b) => b.userId === session.user.id)?.netCents ?? 0;
+
+  const totalGroupExpensesCents = expenses.reduce(
+    (sum, e) => sum + e.amountCents,
+    0
+  );
+
+  const activeSubscriptions = subscriptions.filter((s) => s.isActive);
+  const monthlySubscriptionsCents = activeSubscriptions.reduce(
+    (sum, s) =>
+      sum +
+      (s.billingCycle === "YEARLY"
+        ? Math.round(s.amountCents / 12)
+        : s.amountCents),
+    0
+  );
 
   return (
     <>
@@ -69,7 +116,19 @@ async function GroupDetailContent({
           initialDescription={group.description}
           initialCurrency={group.currency}
           isAdmin={membership.role === "ADMIN"}
-          hasMovements={expenses.length > 0 || subscriptions.length > 0}
+          hasMovements={
+            expenses.length > 0 ||
+            subscriptions.length > 0 ||
+            settlements.length > 0
+          }
+        />
+
+        <BalanceSummaryCards
+          currency={group.currency}
+          totalGroupExpensesCents={totalGroupExpensesCents}
+          currentUserNetCents={currentUserNetCents}
+          monthlySubscriptionsCents={monthlySubscriptionsCents}
+          activeSubscriptionsCount={activeSubscriptions.length}
         />
 
         <InviteCard inviteCode={group.inviteCode} />
@@ -90,6 +149,10 @@ async function GroupDetailContent({
               <ul className="mt-4 divide-y divide-border-subtle">
                 {group.members.map((member) => {
                   const isCurrentUser = member.user.id === session.user.id;
+                  const memberNet =
+                    balances.find((b) => b.userId === member.user.id)
+                      ?.netCents ?? 0;
+
                   return (
                     <li
                       key={member.id}
@@ -107,9 +170,27 @@ async function GroupDetailContent({
                         </p>
                       </div>
 
-                      <span className="rounded-md border border-border-subtle bg-canvas px-2.5 py-1 text-xs text-ink-muted">
-                        {member.role === "ADMIN" ? "Admin" : "Miembro"}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`tabular-money text-xs font-medium ${
+                            memberNet > 0
+                              ? "text-positive"
+                              : memberNet < 0
+                                ? "text-negative"
+                                : "text-ink-muted"
+                          }`}
+                        >
+                          {memberNet === 0
+                            ? "Al día"
+                            : `${memberNet > 0 ? "+" : "-"}${formatCents(
+                                Math.abs(memberNet),
+                                group.currency
+                              )}`}
+                        </span>
+                        <span className="rounded-md border border-border-subtle bg-canvas px-2 py-0.5 text-[11px] text-ink-muted">
+                          {member.role === "ADMIN" ? "Admin" : "Miembro"}
+                        </span>
+                      </div>
                     </li>
                   );
                 })}
@@ -118,6 +199,19 @@ async function GroupDetailContent({
           </div>
 
           <div className="space-y-6 lg:col-span-7">
+            <DebtSettlementPanel
+              groupId={group.id}
+              currency={group.currency}
+              currentUserId={session.user.id}
+              transfers={suggestedTransfers}
+              settlements={settlements}
+            />
+
+            <CategoryBreakdownChart
+              currency={group.currency}
+              expenses={expenses}
+            />
+
             <SubscriptionList
               groupId={group.id}
               currency={group.currency}
@@ -142,7 +236,11 @@ function GroupDetailSkeleton() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-6 py-12">
       <div className="h-9 w-64 animate-pulse rounded-lg bg-surface-elevated" />
-      <div className="h-24 w-full animate-pulse rounded-2xl border border-border-subtle bg-surface" />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="h-24 animate-pulse rounded-2xl border border-border-subtle bg-surface" />
+        <div className="h-24 animate-pulse rounded-2xl border border-border-subtle bg-surface" />
+        <div className="h-24 animate-pulse rounded-2xl border border-border-subtle bg-surface" />
+      </div>
       <div className="h-64 w-full animate-pulse rounded-2xl border border-border-subtle bg-surface" />
     </div>
   );
