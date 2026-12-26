@@ -25,17 +25,17 @@ async function DashboardContent() {
   return (
     <div className="relative z-10">
       <header className="sticky top-0 z-20 border-b border-border-subtle/70 bg-canvas/75 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
           <Link
             href="/"
-            className="text-base font-semibold tracking-tight text-ink"
+            className="shrink-0 text-base font-semibold tracking-tight text-ink"
           >
             Fair<span className="text-accent">Tab</span>
           </Link>
 
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-2 sm:gap-3.5">
             {session.user.isDemo && (
-              <span className="rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+              <span className="hidden rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent sm:inline">
                 Sesión Demo
               </span>
             )}
@@ -50,9 +50,9 @@ async function DashboardContent() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-10">
+      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
         {/* Banner superior con escultura 3D interactiva de bolsillo */}
-        <section className="surface-card relative overflow-hidden rounded-3xl p-7 sm:p-8">
+        <section className="surface-card relative overflow-hidden rounded-3xl p-5 sm:p-8">
           <div className="grid items-center gap-6 sm:grid-cols-12">
             <div className="space-y-4 sm:col-span-8">
               <div>

@@ -93,23 +93,23 @@ async function GroupDetailContent({
   return (
     <div className="relative z-10">
       <header className="sticky top-0 z-20 border-b border-border-subtle/70 bg-canvas/75 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href="/dashboard"
-              className="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+              className="shrink-0 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
             >
               Mis grupos
             </Link>
             <span className="text-border-subtle">/</span>
-            <span className="text-sm font-semibold text-accent">
+            <span className="truncate text-sm font-semibold text-accent">
               {group.name}
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {session.user.isDemo && (
-              <span className="rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+              <span className="hidden rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent sm:inline">
                 Sesión Demo
               </span>
             )}
@@ -118,7 +118,7 @@ async function GroupDetailContent({
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-8 px-6 py-10">
+      <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-10">
         <EditGroupPanel
           groupId={group.id}
           initialName={group.name}
@@ -142,8 +142,8 @@ async function GroupDetailContent({
 
         <InviteCard inviteCode={group.inviteCode} />
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="min-w-0 space-y-6 lg:col-span-5">
             <GroupActionTabs
               groupId={group.id}
               currency={group.currency}
@@ -151,7 +151,7 @@ async function GroupDetailContent({
               members={memberOptions}
             />
 
-            <section className="surface-card rounded-2xl p-6">
+            <section className="surface-card w-full min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6">
               <h2 className="text-base font-semibold text-ink">
                 Miembros ({group.members.length})
               </h2>
@@ -165,28 +165,28 @@ async function GroupDetailContent({
                   return (
                     <li
                       key={member.id}
-                      className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                      className="flex flex-wrap items-center justify-between gap-2.5 py-3 first:pt-0 last:pb-0"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 flex-1 items-center gap-3">
                         <UserAvatar
                           name={member.user.name}
                           tone={isCurrentUser ? "accent" : "neutral"}
                           size="sm"
                         />
-                        <div>
-                          <p className="text-sm font-medium text-ink">
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-medium text-ink">
                             {member.user.name}{" "}
                             {isCurrentUser && (
                               <span className="text-xs text-accent">(Tú)</span>
                             )}
                           </p>
-                          <p className="text-xs text-ink-muted">
+                          <p className="truncate text-xs text-ink-muted">
                             {member.user.email}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2">
                         <span
                           className={`tabular-money text-xs font-medium ${
                             memberNet > 0
@@ -214,7 +214,7 @@ async function GroupDetailContent({
             </section>
           </div>
 
-          <div className="space-y-6 lg:col-span-7">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
             <DebtSettlementPanel
               groupId={group.id}
               currency={group.currency}
@@ -264,7 +264,7 @@ function GroupDetailSkeleton() {
 
 export default function GroupPage({ params }: GroupPageProps) {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-canvas">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-canvas">
       <AmbientBackdrop />
       <Suspense fallback={<GroupDetailSkeleton />}>
         <GroupDetailContent params={params} />
