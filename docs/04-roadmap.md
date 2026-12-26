@@ -22,9 +22,9 @@
 - [x] Ejecutar la primera migración y verificar las tablas en Prisma Studio.
 
 ## Etapa 3: Autenticación de Usuarios
-- [ ] Configurar **Better Auth** conectado a nuestra base de datos con Prisma.
-- [ ] Crear pantallas minimalistas de Registro e Inicio de Sesión.
-- [ ] Proteger las rutas privadas (`/dashboard`) para que solo entren usuarios autenticados.
+- [x] Configurar **Better Auth** conectado a nuestra base de datos con Prisma.
+- [x] Crear pantallas minimalistas de Registro e Inicio de Sesión.
+- [x] Proteger las rutas privadas (`/dashboard`) para que solo entren usuarios autenticados.
 
 ## Etapa 4: Núcleo Financiero — Grupos, Gastos y Suscripciones
 - [ ] Módulo de **Grupos**: crear grupo, ver mis grupos y unirse mediante código/link de invitación.
