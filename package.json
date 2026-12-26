@@ -9,7 +9,8 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "test": "node --no-warnings --test src/modules/expenses/__tests__/split-math.test.ts"
   },
   "dependencies": {
     "@prisma/adapter-neon": "^7.10.1",
@@ -18,7 +19,8 @@
     "dotenv": "^18.0.10",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
