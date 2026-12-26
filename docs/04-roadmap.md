@@ -44,7 +44,7 @@
 - [x] Conectar la animación 3D con el *scroll* de la página (*scroll-driven storytelling*) y transición fluida hacia las secciones 2D.
 
 ## Etapa 7: Modo Demo en 1 Clic, Pulido y Despliegue
-- [ ] Crear script de datos de ejemplo (*seed*) y botón **"Probar Modo Demo"** sin registro para reclutadores.
-- [ ] Revisar diseño *responsive* en pantallas de celular y estados de carga/error.
-- [ ] Redactar el `README.md` público con capturas/GIF y enlaces a nuestra carpeta `docs/`.
+- [x] Crear script de datos de ejemplo (*seed*) y botón **"Probar Modo Demo"** sin registro para reclutadores.
+- [x] Revisar diseño *responsive* en pantallas de celular y estados de carga/error.
+- [x] Redactar el `README.md` público con capturas/GIF y enlaces a nuestra carpeta `docs/`.
 - [ ] Desplegar gratis en **Vercel** y probar la URL pública final.
