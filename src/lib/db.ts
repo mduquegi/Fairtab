@@ -1,9 +1,14 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient } from "@/generated/prisma/client";
 
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined;
-};
+// Cambiamos esta llave cuando agregamos columnas nuevas en schema.prisma
+// para que en desarrollo se renueve la instancia guardada en memoria global
+const PRISMA_SINGLETON_KEY = "prisma_v3_subscriptions";
+
+const globalForPrisma = globalThis as unknown as Record<
+  string,
+  PrismaClient | undefined
+>;
 
 function createPrismaClient() {
   const connectionString = process.env.DATABASE_URL;
@@ -16,9 +21,10 @@ function createPrismaClient() {
   return new PrismaClient({ adapter });
 }
 
-// Patron Singleton: evita abrir decenas de conexiones al guardar archivos en modo desarrollo (Hot Reload)
-export const db = globalForPrisma.prisma ?? createPrismaClient();
+// Patron Singleton: reutiliza una sola conexion durante Hot Reload en desarrollo
+export const db =
+  globalForPrisma[PRISMA_SINGLETON_KEY] ?? createPrismaClient();
 
 if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = db;
+  globalForPrisma[PRISMA_SINGLETON_KEY] = db;
 }

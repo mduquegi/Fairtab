@@ -154,6 +154,7 @@ model Subscription {
   billingCycle    BillingCycle @default(MONTHLY)
   billingDay      Int
   nextBillingDate DateTime
+  rotatePayer     Boolean      @default(false)
   isActive        Boolean      @default(true)
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt

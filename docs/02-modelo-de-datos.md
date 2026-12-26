@@ -72,6 +72,7 @@ erDiagram
         int amountCents
         string billingCycle
         int billingDay
+        boolean rotatePayer
         boolean isActive
     }
 
@@ -110,7 +111,7 @@ erDiagram
 | **`USERS`** | Personas registradas o cuentas de prueba | `isDemo`: marca los usuarios ficticios del Modo Demo |
 | **`GROUPS`** | El espacio compartido (ej. *Apto 302*) | `currency` (`USD`, `COP`) e `inviteCode` único para compartir link |
 | **`GROUP_MEMBERS`** | Une usuarios con grupos (muchos a muchos) | `role`: puede ser `ADMIN` (creador) o `MEMBER` |
-| **`SUBSCRIPTIONS`** | Plantilla de cobros fijos (ej. *Spotify*) | `billingCycle` (`MONTHLY` / `YEARLY`) y `billingDay` (`1-31`) |
+| **`SUBSCRIPTIONS`** | Plantilla de cobros fijos (ej. *Spotify*) | `billingCycle`, `billingDay` (`1-31`) y `rotatePayer` (turnar quién paga cada ciclo) |
 | **`EXPENSES`** | Cada gasto real que ocurrió en una fecha | `splitType` (`EQUAL` o `EXACT`) y `subscriptionId` (opcional) |
 | **`EXPENSE_SPLITS`** | Cuánto le toca pagar a cada miembro en un gasto | La suma de sus `amountCents` siempre cuadra con `EXPENSES.amountCents` |
 | **`SETTLEMENTS`** | Pagos directos entre dos miembros para saldar deuda | Tiene dos llaves hacia `USERS`: `fromUserId` (quien paga) y `toUserId` (quien recibe) |
