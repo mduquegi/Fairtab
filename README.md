@@ -1,5 +1,7 @@
 # FairTab — Finanzas y Suscripciones Compartidas
 
+> **Demo en vivo:** [https://fairtab-six.vercel.app](https://fairtab-six.vercel.app) *(incluye acceso instantáneo con **Modo Demo en 1 clic** sin registro)*
+
 Aplicación web Full-Stack para gestionar gastos compartidos, facturas con **turnos rotativos de pago** y suscripciones recurrentes entre grupos (compañeros de vivienda, parejas, familias o viajes), con contabilidad exacta al centavo y una interfaz inmersiva construida con **Next.js 16**, **PostgreSQL (Neon)**, **Prisma** y **Three.js**.
 
 ---
