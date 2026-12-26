@@ -37,7 +37,7 @@ const TOKENS: TokenConfig[] = [
   {
     id: "bot-bronze",
     bodyColor: "#8c6d53",
-    rimColor: "#dfB387",
+    rimColor: "#dfb387",
     metalness: 0.6,
     roughness: 0.32,
   },
@@ -54,11 +54,15 @@ export function FairtabSculpture({
   const smoothedScroll = useRef(0);
 
   const { viewport } = useThree();
-  const isWide = viewport.width >= 7;
+  const isWide = viewport.width >= 4.8;
+
+  // Escala proporcional en celulares para que quepa completo con margen lateral
+  const targetRootScale = isWide
+    ? 1
+    : Math.min(0.6, Math.max(0.46, viewport.width * 0.24));
 
   useFrame((state, delta) => {
     const rawScroll = scrollProgressRef.current ?? 0;
-    // Inercia fisica suave independiente de los FPS (estilo Lusion / Oryzo)
     smoothedScroll.current = THREE.MathUtils.damp(
       smoothedScroll.current,
       rawScroll,
@@ -72,7 +76,15 @@ export function FairtabSculpture({
 
     const root = rootRef.current;
     if (root) {
-      // En escritorio viaja: Derecha (Acto 1) -> Izquierda (Acto 2) -> Centro (Acto 3)
+      const nextScale = THREE.MathUtils.damp(
+        root.scale.x,
+        targetRootScale,
+        5,
+        delta
+      );
+      root.scale.setScalar(nextScale);
+
+      // En escritorio viaja Derecha -> Izquierda -> Centro; en movil permanece centrado
       const heroX = isWide ? 1.55 : 0;
       const splitX = isWide ? -1.55 : 0;
       const targetX = THREE.MathUtils.lerp(
@@ -81,12 +93,17 @@ export function FairtabSculpture({
         balancePhase
       );
 
+      // En movil lo ubicamos en la mitad inferior (-0.72 -> -0.25 -> -0.38) para no chocar con el header ni el titulo
       const targetY = isWide
         ? THREE.MathUtils.lerp(0.05, -0.32, balancePhase)
-        : THREE.MathUtils.lerp(0.85, 0.25, splitPhase);
+        : THREE.MathUtils.lerp(
+            THREE.MathUtils.lerp(-0.72, -0.22, splitPhase),
+            -0.38,
+            balancePhase
+          );
 
-      const pointerX = reducedMotion ? 0 : pointerRef.current.x;
-      const pointerY = reducedMotion ? 0 : pointerRef.current.y;
+      const pointerX = reducedMotion || !isWide ? 0 : pointerRef.current.x;
+      const pointerY = reducedMotion || !isWide ? 0 : pointerRef.current.y;
 
       root.position.x = THREE.MathUtils.damp(
         root.position.x,
@@ -130,20 +147,17 @@ export function FairtabSculpture({
       );
     }
 
-    // Coreografia individual de las 3 fichas (Monolito -> Division -> Equilibrio)
+    const balancedSpread = isWide ? 1.42 : 1.12;
+
     tokenRefs.current.forEach((tokenGroup, index) => {
       if (!tokenGroup) return;
 
-      // offsetIndex: +1 (arriba/izq), 0 (centro), -1 (abajo/der)
       const offsetIndex = 1 - index;
 
-      // Estado 1 (Monolito unido): apiladas a 0.25 unidades
       const stackedY = offsetIndex * 0.25;
-      // Estado 2 (Division en el espacio): separadas verticalmente y con profundidad Z
       const dividedY = offsetIndex * 0.82;
       const dividedZ = offsetIndex * 0.28;
-      // Estado 3 (Equilibrio / Saldo cero): niveladas en Y=0, alineadas lado a lado en X
-      const balancedX = -offsetIndex * 1.42;
+      const balancedX = -offsetIndex * balancedSpread;
 
       const targetTokenX = THREE.MathUtils.lerp(0, balancedX, balancePhase);
       const targetTokenY = THREE.MathUtils.lerp(
@@ -176,7 +190,6 @@ export function FairtabSculpture({
         delta
       );
 
-      // Ligero giro en abanico durante la fase de division que vuelve a 0 al equilibrarse
       const fanAngle =
         offsetIndex * 0.22 * splitPhase * (1 - balancePhase);
       tokenGroup.rotation.y = THREE.MathUtils.damp(
@@ -190,7 +203,7 @@ export function FairtabSculpture({
     if (ringRef.current) {
       const ringScale = THREE.MathUtils.lerp(
         1,
-        1.45,
+        isWide ? 1.45 : 1.22,
         splitPhase * (1 - balancePhase * 0.3)
       );
       ringRef.current.scale.setScalar(
@@ -203,8 +216,7 @@ export function FairtabSculpture({
   });
 
   return (
-    <group ref={rootRef}>
-      {/* Aro calibrado de precision */}
+    <group ref={rootRef} scale={targetRootScale}>
       <mesh ref={ringRef} rotation={[Math.PI / 2.3, 0.2, 0]}>
         <torusGeometry args={[1.65, 0.012, 16, 96]} />
         <meshStandardMaterial
@@ -223,7 +235,6 @@ export function FairtabSculpture({
             tokenRefs.current[index] = el;
           }}
         >
-          {/* Losa biselada estilo hardware industrial */}
           <RoundedBox
             args={[1.22, 0.21, 1.22]}
             radius={0.065}
@@ -240,7 +251,6 @@ export function FairtabSculpture({
             />
           </RoundedBox>
 
-          {/* Insignia circular grabada en la cara superior de cada parte */}
           <mesh position={[0, 0.108, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[0.24, 0.275, 48]} />
             <meshStandardMaterial

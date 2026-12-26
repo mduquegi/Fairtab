@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 function BalanceEmblemMesh() {
@@ -10,6 +10,8 @@ function BalanceEmblemMesh() {
   const outerRingRef = useRef<THREE.Mesh>(null);
   const topTileRef = useRef<THREE.Mesh>(null);
   const bottomTileRef = useRef<THREE.Mesh>(null);
+  const { viewport } = useThree();
+  const responsiveScale = Math.min(1, Math.max(0.76, viewport.width * 0.36));
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
@@ -43,7 +45,7 @@ function BalanceEmblemMesh() {
   });
 
   return (
-    <group ref={groupRef}>
+    <group ref={groupRef} scale={responsiveScale}>
       <mesh ref={outerRingRef} rotation={[Math.PI / 2.4, 0.25, 0]}>
         <torusGeometry args={[1.18, 0.016, 16, 72]} />
         <meshStandardMaterial

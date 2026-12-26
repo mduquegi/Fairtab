@@ -43,7 +43,7 @@ export default function HomePage() {
 
       <main className="relative z-10 mx-auto max-w-6xl px-6">
         {/* CAPITULO 1: El Monolito (Un solo cobro compartido) */}
-        <section className="flex min-h-[88vh] flex-col justify-center py-20">
+        <section className="flex min-h-[88vh] flex-col justify-start pt-12 pb-52 sm:justify-center sm:py-20">
           <div className="max-w-xl space-y-6">
             <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-ink drop-shadow-[0_4px_24px_rgba(18,16,14,0.9)] sm:text-6xl">
               Cuentas compartidas que cuadran hasta el último centavo.
