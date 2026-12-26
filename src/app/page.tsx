@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center px-6 py-16">
@@ -7,9 +9,8 @@ export default function HomePage() {
           Cuentas claras en cada gasto y suscripción compartida.
         </h1>
         <p className="text-base leading-relaxed text-ink-muted">
-          Base visual configurada. Esta vista valida nuestra paleta oscura
-          cálida, el contraste de lectura y la alineación numérica antes de
-          conectar la base de datos.
+          Organiza tus gastos de vivienda, viajes y planes familiares sin hojas
+          de cálculo ni errores de redondeo.
         </p>
       </header>
 
@@ -40,18 +41,18 @@ export default function HomePage() {
       </section>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <button
-          type="button"
+        <Link
+          href="/dashboard"
           className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
         >
           Entrar a mis grupos
-        </button>
-        <button
-          type="button"
+        </Link>
+        <Link
+          href="/register"
           className="rounded-lg border border-border-subtle bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-elevated"
         >
-          Probar demostración
-        </button>
+          Crear cuenta gratis
+        </Link>
       </div>
     </main>
   );
