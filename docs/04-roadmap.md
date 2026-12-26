@@ -9,17 +9,17 @@
 - [x] Diseñar modelo Entidad-Relación y reglas financieras en centavos (`02-modelo-de-datos.md`).
 - [x] Documentar decisiones de arquitectura / ADRs (`03-decisiones-tecnicas.md`).
 - [x] Crear hoja de ruta paso a paso (`04-roadmap.md`).
-- [ ] Hacer nuestro primer *commit* en Git con la documentación base.
+- [x] Hacer nuestro primer *commit* en Git con la documentación base.
 
 ## Etapa 1: Cimientos del Proyecto y Estética Base
-- [ ] Inicializar proyecto **Next.js + TypeScript + Tailwind CSS** en la carpeta `Fairtab`.
-- [ ] Crear la estructura de carpetas de nuestro **Monolito Modular** (`src/modules/...`, `src/components/...`, `src/lib/...`).
-- [ ] Configurar la paleta de colores oscura/cálida inspirada en `oryzo.ai` y las fuentes tipográficas.
+- [x] Inicializar proyecto **Next.js + TypeScript + Tailwind CSS** en la carpeta `Fairtab`.
+- [x] Crear la estructura de carpetas de nuestro **Monolito Modular** (`src/modules/...`, `src/components/...`, `src/lib/...`).
+- [x] Configurar la paleta de colores oscura/cálida inspirada en `oryzo.ai` y las fuentes tipográficas.
 
 ## Etapa 2: Base de Datos PostgreSQL y Prisma
-- [ ] Crear base de datos gratuita en **Neon** y conectar la variable `DATABASE_URL` en `.env`.
-- [ ] Instalar **Prisma** y traducir nuestras 7 tablas del diagrama ER al archivo `schema.prisma`.
-- [ ] Ejecutar la primera migración y verificar las tablas en Prisma Studio.
+- [x] Crear base de datos gratuita en **Neon** y conectar la variable `DATABASE_URL` en `.env`.
+- [x] Instalar **Prisma** y traducir nuestras 7 tablas del diagrama ER al archivo `schema.prisma`.
+- [x] Ejecutar la primera migración y verificar las tablas en Prisma Studio.
 
 ## Etapa 3: Autenticación de Usuarios
 - [ ] Configurar **Better Auth** conectado a nuestra base de datos con Prisma.
