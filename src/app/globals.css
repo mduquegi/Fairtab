@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #12100e;
+  --surface: #1b1815;
+  --surface-elevated: #24201c;
+  --border-subtle: #2f2a24;
+  --ink: #f2ece1;
+  --ink-muted: #9e9589;
+  --accent: #d4a373;
+  --accent-hover: #dfB387;
+  --accent-ink: #161310;
+  --positive: #6baf8d;
+  --negative: #d97a6c;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* Alinea los digitos de dinero verticalmente en tablas y balances */
+.tabular-money {
+  font-variant-numeric: tabular-nums;
+}
