@@ -1,3 +1,4 @@
+import { UserAvatar } from "@/components/ui/user-avatar";
 import { formatCents } from "@/lib/currency";
 import { deleteSettlementAction, recordSettlementAction } from "../actions";
 import type { SuggestedTransfer } from "../balance-math";
@@ -21,7 +22,7 @@ export function DebtSettlementPanel({
   settlements,
 }: DebtSettlementPanelProps) {
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+    <div className="surface-card rounded-2xl p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-semibold text-ink">
           Cuentas por saldar
@@ -38,10 +39,22 @@ export function DebtSettlementPanel({
       </div>
 
       {transfers.length === 0 ? (
-        <p className="mt-3 rounded-xl border border-positive/30 bg-positive/10 px-4 py-3 text-sm text-positive">
-          Todas las cuentas están saldadas. Nadie le debe dinero a nadie en este
-          momento.
-        </p>
+        <div className="mt-4 flex items-center gap-3 rounded-xl border border-positive/30 bg-positive/10 px-4 py-3.5 text-sm text-positive">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="h-5 w-5 shrink-0"
+            aria-hidden="true"
+          >
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          <span>
+            Todas las cuentas están saldadas. Nadie le debe dinero a nadie en
+            este momento.
+          </span>
+        </div>
       ) : (
         <ul className="mt-4 space-y-3">
           {transfers.map((transfer) => {
@@ -50,23 +63,41 @@ export function DebtSettlementPanel({
                 ? "Tú"
                 : transfer.fromName;
             const toLabel =
-              transfer.toUserId === currentUserId ? "ti" : transfer.toName;
+              transfer.toUserId === currentUserId ? "Ti" : transfer.toName;
 
             return (
               <li
                 key={`${transfer.fromUserId}-${transfer.toUserId}`}
-                className="rounded-xl border border-border-subtle bg-canvas p-4"
+                className="rounded-xl border border-border-subtle bg-canvas/85 p-4"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="text-sm text-ink">
+                  <div className="flex flex-wrap items-center gap-2.5 text-sm text-ink">
+                    <UserAvatar name={transfer.fromName} size="sm" />
                     <strong className="font-semibold text-negative">
                       {fromLabel}
-                    </strong>{" "}
-                    <span className="text-ink-muted">
-                      {transfer.fromUserId === currentUserId
-                        ? "debes pagar a"
-                        : "debe pagar a"}
-                    </span>{" "}
+                    </strong>
+
+                    <span
+                      className="inline-flex items-center text-ink-muted"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        className="h-4 w-4 text-accent"
+                      >
+                        <path d="M5 12h14" />
+                        <path d="M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+
+                    <UserAvatar
+                      name={transfer.toName}
+                      tone="positive"
+                      size="sm"
+                    />
                     <strong className="font-semibold text-positive">
                       {toLabel}
                     </strong>
@@ -79,7 +110,7 @@ export function DebtSettlementPanel({
 
                 <form
                   action={recordSettlementAction}
-                  className="mt-3 flex flex-col gap-2 sm:flex-row"
+                  className="mt-3.5 flex flex-col gap-2 sm:flex-row"
                 >
                   <input type="hidden" name="groupId" value={groupId} />
                   <input

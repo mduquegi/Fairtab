@@ -49,8 +49,24 @@ export function CategoryBreakdownChart({
     }))
     .sort((a, b) => b.amountCents - a.amountCents);
 
+  // Geometria del anillo Donut SVG
+  const radius = 52;
+  const circumference = 2 * Math.PI * radius;
+  let cumulativePercent = 0;
+
+  const donutSegments = rows.map((row) => {
+    const strokeLength = (row.percentage / 100) * circumference;
+    const dashOffset = -(cumulativePercent / 100) * circumference;
+    cumulativePercent += row.percentage;
+    return {
+      ...row,
+      strokeLength,
+      dashOffset,
+    };
+  });
+
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+    <div className="surface-card rounded-2xl p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-semibold text-ink">
           Distribución por categoría
@@ -60,55 +76,83 @@ export function CategoryBreakdownChart({
         </span>
       </div>
 
-      {/* Barra apilada general */}
-      <div
-        className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-canvas"
-        aria-hidden="true"
-      >
-        {rows.map((row) => (
-          <div
-            key={row.category}
-            style={{
-              width: `${row.percentage}%`,
-              backgroundColor: row.color,
-            }}
-            title={`${row.label}: ${row.percentage.toFixed(1)}%`}
-          />
-        ))}
-      </div>
+      <div className="mt-5 grid items-center gap-6 sm:grid-cols-12">
+        {/* Grafico Donut SVG vectorial */}
+        <div className="relative mx-auto flex h-36 w-36 items-center justify-center sm:col-span-4">
+          <svg
+            viewBox="0 0 128 128"
+            className="h-full w-full -rotate-90"
+            aria-hidden="true"
+          >
+            <circle
+              cx="64"
+              cy="64"
+              r={radius}
+              fill="none"
+              stroke="rgba(47, 42, 36, 0.7)"
+              strokeWidth="12"
+            />
+            {donutSegments.map((seg) => (
+              <circle
+                key={seg.category}
+                cx="64"
+                cy="64"
+                r={radius}
+                fill="none"
+                stroke={seg.color}
+                strokeWidth="12"
+                strokeDasharray={`${Math.max(0, seg.strokeLength - 1.5)} ${circumference}`}
+                strokeDashoffset={seg.dashOffset}
+                strokeLinecap="butt"
+              />
+            ))}
+          </svg>
 
-      <ul className="mt-5 space-y-3">
-        {rows.map((row) => (
-          <li key={row.category} className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2">
-                <span
-                  className="inline-block h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: row.color }}
-                />
-                <span className="font-medium text-ink">{row.label}</span>
-                <span className="tabular-money text-ink-muted">
-                  ({row.percentage.toFixed(0)}%)
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center">
+            <span className="text-[10px] text-ink-muted">Total</span>
+            <span className="tabular-money mt-0.5 text-xs font-semibold text-ink">
+              {formatCents(totalCents, currency)}
+            </span>
+          </div>
+        </div>
+
+        {/* Barras detalladas por categoria */}
+        <ul className="space-y-3.5 sm:col-span-8">
+          {rows.map((row) => (
+            <li key={row.category} className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-full"
+                    style={{
+                      backgroundColor: row.color,
+                      boxShadow: `0 0 10px ${row.color}66`,
+                    }}
+                  />
+                  <span className="font-medium text-ink">{row.label}</span>
+                  <span className="tabular-money text-ink-muted">
+                    ({row.percentage.toFixed(0)}%)
+                  </span>
+                </div>
+
+                <span className="tabular-money font-medium text-ink">
+                  {formatCents(row.amountCents, currency)}
                 </span>
               </div>
 
-              <span className="tabular-money font-medium text-ink">
-                {formatCents(row.amountCents, currency)}
-              </span>
-            </div>
-
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-canvas">
-              <div
-                className="h-full rounded-full"
-                style={{
-                  width: `${row.percentage}%`,
-                  backgroundColor: row.color,
-                }}
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-canvas">
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    width: `${row.percentage}%`,
+                    backgroundColor: row.color,
+                  }}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
