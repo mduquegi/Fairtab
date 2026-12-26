@@ -121,13 +121,34 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-border-subtle bg-surface p-8">
-      <div className="space-y-2">
+    <div className="surface-card relative w-full max-w-md overflow-hidden rounded-2xl p-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(212,163,115,0.16),transparent_70%)]"
+      />
+
+      <div className="relative space-y-3">
         <Link
           href="/"
-          className="inline-block text-sm font-medium text-accent hover:text-accent-hover"
+          className="inline-flex items-center gap-2.5 text-sm font-semibold text-ink transition-colors hover:text-accent"
         >
-          FairTab
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/40 bg-accent/10 text-accent">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              className="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="M12 3L21 8l-9 5-9-5 9-5z" />
+              <path d="M3 13l9 5 9-5" />
+              <path d="M3 17.5l9 5 9-5" />
+            </svg>
+          </span>
+          <span>
+            Fair<span className="text-accent">Tab</span>
+          </span>
         </Link>
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
           {isRegister ? "Crea tu cuenta" : "Inicia sesión"}

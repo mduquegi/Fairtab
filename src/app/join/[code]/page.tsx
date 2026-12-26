@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { getCurrentSession } from "@/modules/auth/session";
 import { JoinGroupForm } from "@/modules/groups/components/join-group-form";
 import { getGroupByInviteCode } from "@/modules/groups/queries";
@@ -71,14 +72,17 @@ async function JoinGroupContent({
 
 export default function JoinPage({ params }: JoinPageProps) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-canvas px-6 py-12">
-      <Suspense
-        fallback={
-          <div className="h-56 w-full max-w-md animate-pulse rounded-2xl border border-border-subtle bg-surface" />
-        }
-      >
-        <JoinGroupContent params={params} />
-      </Suspense>
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-6 py-12">
+      <AmbientBackdrop />
+      <div className="relative z-10 flex w-full justify-center">
+        <Suspense
+          fallback={
+            <div className="h-56 w-full max-w-md animate-pulse rounded-2xl border border-border-subtle bg-surface" />
+          }
+        >
+          <JoinGroupContent params={params} />
+        </Suspense>
+      </div>
     </main>
   );
 }

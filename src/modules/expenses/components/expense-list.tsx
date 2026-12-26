@@ -20,7 +20,7 @@ export function ExpenseList({
 }: ExpenseListProps) {
   if (expenses.length === 0) {
     return (
-      <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+      <div className="surface-card rounded-2xl p-6">
         <h2 className="text-base font-semibold text-ink">Historial de gastos</h2>
         <p className="mt-1 text-sm text-ink-muted">
           Aún no hay gastos registrados en este grupo. Agrega el primero en el
@@ -31,7 +31,7 @@ export function ExpenseList({
   }
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+    <div className="surface-card rounded-2xl p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-semibold text-ink">Historial de gastos</h2>
         <span className="text-xs text-ink-muted">

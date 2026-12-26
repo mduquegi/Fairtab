@@ -64,7 +64,7 @@ export function CreateExpenseForm({
     <form
       ref={formRef}
       action={formAction}
-      className="rounded-2xl border border-border-subtle bg-surface p-6"
+      className="surface-card rounded-2xl p-6"
     >
       <input type="hidden" name="groupId" value={groupId} />
       <input type="hidden" name="splitType" value={splitType} />

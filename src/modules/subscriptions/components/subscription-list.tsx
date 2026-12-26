@@ -27,7 +27,7 @@ export function SubscriptionList({
   }
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+    <div className="surface-card rounded-2xl p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-semibold text-ink">
           Suscripciones recurrentes

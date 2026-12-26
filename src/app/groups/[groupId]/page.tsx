@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
+import { UserAvatar } from "@/components/ui/user-avatar";
 import { formatCents } from "@/lib/currency";
 import { SignOutButton } from "@/modules/auth/components/sign-out-button";
 import { requireAuth } from "@/modules/auth/session";
@@ -89,8 +91,8 @@ async function GroupDetailContent({
   );
 
   return (
-    <>
-      <header className="border-b border-border-subtle bg-surface/60">
+    <div className="relative z-10">
+      <header className="sticky top-0 z-20 border-b border-border-subtle/70 bg-canvas/75 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
             <Link
@@ -142,7 +144,7 @@ async function GroupDetailContent({
               members={memberOptions}
             />
 
-            <section className="rounded-2xl border border-border-subtle bg-surface p-6">
+            <section className="surface-card rounded-2xl p-6">
               <h2 className="text-base font-semibold text-ink">
                 Miembros ({group.members.length})
               </h2>
@@ -156,18 +158,25 @@ async function GroupDetailContent({
                   return (
                     <li
                       key={member.id}
-                      className="flex items-center justify-between py-3 first:pt-0 last:pb-0"
+                      className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                     >
-                      <div>
-                        <p className="text-sm font-medium text-ink">
-                          {member.user.name}{" "}
-                          {isCurrentUser && (
-                            <span className="text-xs text-accent">(Tú)</span>
-                          )}
-                        </p>
-                        <p className="text-xs text-ink-muted">
-                          {member.user.email}
-                        </p>
+                      <div className="flex items-center gap-3">
+                        <UserAvatar
+                          name={member.user.name}
+                          tone={isCurrentUser ? "accent" : "neutral"}
+                          size="sm"
+                        />
+                        <div>
+                          <p className="text-sm font-medium text-ink">
+                            {member.user.name}{" "}
+                            {isCurrentUser && (
+                              <span className="text-xs text-accent">(Tú)</span>
+                            )}
+                          </p>
+                          <p className="text-xs text-ink-muted">
+                            {member.user.email}
+                          </p>
+                        </div>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -228,13 +237,13 @@ async function GroupDetailContent({
           </div>
         </div>
       </main>
-    </>
+    </div>
   );
 }
 
 function GroupDetailSkeleton() {
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-12">
+    <div className="relative z-10 mx-auto max-w-5xl space-y-6 px-6 py-12">
       <div className="h-9 w-64 animate-pulse rounded-lg bg-surface-elevated" />
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="h-24 animate-pulse rounded-2xl border border-border-subtle bg-surface" />
@@ -248,7 +257,8 @@ function GroupDetailSkeleton() {
 
 export default function GroupPage({ params }: GroupPageProps) {
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="relative min-h-screen overflow-x-clip bg-canvas">
+      <AmbientBackdrop />
       <Suspense fallback={<GroupDetailSkeleton />}>
         <GroupDetailContent params={params} />
       </Suspense>

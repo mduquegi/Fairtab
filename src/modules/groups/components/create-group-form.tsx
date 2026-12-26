@@ -15,7 +15,7 @@ export function CreateGroupForm() {
   return (
     <form
       action={formAction}
-      className="rounded-2xl border border-border-subtle bg-surface p-6"
+      className="surface-card rounded-2xl p-6"
     >
       <h2 className="text-lg font-semibold text-ink">Crear nuevo grupo</h2>
       <p className="mt-1 text-sm text-ink-muted">

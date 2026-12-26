@@ -19,8 +19,12 @@ export function InviteCard({ inviteCode }: { inviteCode: string }) {
   }
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="surface-card relative overflow-hidden rounded-2xl p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -bottom-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(212,163,115,0.12),transparent_70%)]"
+      />
+      <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-sm font-medium text-ink-muted">
             Invitar compañeros al grupo
