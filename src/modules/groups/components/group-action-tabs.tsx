@@ -27,12 +27,12 @@ export function GroupActionTabs({
   );
 
   return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-2 rounded-xl border border-border-subtle bg-surface p-1">
+    <div className="w-full min-w-0 space-y-3">
+      <div className="grid w-full grid-cols-2 rounded-xl border border-border-subtle bg-surface p-1">
         <button
           type="button"
           onClick={() => setActiveTab("expense")}
-          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+          className={`truncate rounded-lg px-2 py-2 text-xs font-semibold transition-colors ${
             activeTab === "expense"
               ? "bg-surface-elevated text-accent"
               : "text-ink-muted hover:text-ink"
@@ -43,7 +43,7 @@ export function GroupActionTabs({
         <button
           type="button"
           onClick={() => setActiveTab("subscription")}
-          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+          className={`truncate rounded-lg px-2 py-2 text-xs font-semibold transition-colors ${
             activeTab === "subscription"
               ? "bg-surface-elevated text-accent"
               : "text-ink-muted hover:text-ink"

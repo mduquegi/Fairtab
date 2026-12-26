@@ -20,7 +20,7 @@ export function ExpenseList({
 }: ExpenseListProps) {
   if (expenses.length === 0) {
     return (
-      <div className="surface-card rounded-2xl p-6">
+      <div className="surface-card w-full min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6">
         <h2 className="text-base font-semibold text-ink">Historial de gastos</h2>
         <p className="mt-1 text-sm text-ink-muted">
           Aún no hay gastos registrados en este grupo. Agrega el primero en el
@@ -31,7 +31,7 @@ export function ExpenseList({
   }
 
   return (
-    <div className="surface-card rounded-2xl p-6">
+    <div className="surface-card w-full min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-semibold text-ink">Historial de gastos</h2>
         <span className="text-xs text-ink-muted">
@@ -59,8 +59,8 @@ export function ExpenseList({
               key={expense.id}
               className="py-4 first:pt-0 last:pb-0"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-ink">
                       {expense.title}
@@ -83,7 +83,7 @@ export function ExpenseList({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
                   <p className="tabular-money text-base font-semibold text-ink">
                     {formatCents(expense.amountCents, currency)}
                   </p>

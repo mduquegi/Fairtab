@@ -19,7 +19,7 @@ export function InviteCard({ inviteCode }: { inviteCode: string }) {
   }
 
   return (
-    <div className="surface-card relative overflow-hidden rounded-2xl p-6">
+    <div className="surface-card relative overflow-hidden rounded-2xl p-5 sm:p-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-12 -bottom-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(212,163,115,0.12),transparent_70%)]"

@@ -43,7 +43,7 @@ export function CreateSubscriptionForm({
     <form
       ref={formRef}
       action={formAction}
-      className="surface-card rounded-2xl p-6"
+      className="surface-card w-full min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6"
     >
       <input type="hidden" name="groupId" value={groupId} />
 
@@ -54,7 +54,7 @@ export function CreateSubscriptionForm({
         Configura una plantilla fija para registrar cada ciclo en un clic.
       </p>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
         <div className="space-y-1.5 sm:col-span-2">
           <label
             htmlFor="sub-name"

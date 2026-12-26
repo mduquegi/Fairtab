@@ -64,7 +64,7 @@ export function CreateExpenseForm({
     <form
       ref={formRef}
       action={formAction}
-      className="surface-card rounded-2xl p-6"
+      className="surface-card w-full min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6"
     >
       <input type="hidden" name="groupId" value={groupId} />
       <input type="hidden" name="splitType" value={splitType} />
@@ -74,7 +74,7 @@ export function CreateExpenseForm({
         Se guardará con división exacta al centavo en {currency}.
       </p>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
         <div className="space-y-1.5 sm:col-span-2">
           <label
             htmlFor="expense-title"
@@ -174,7 +174,7 @@ export function CreateExpenseForm({
       </div>
 
       <div className="mt-5 space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-medium text-ink">
             ¿Cómo se divide?
           </span>
@@ -251,7 +251,7 @@ export function CreateExpenseForm({
                 >
                   <label
                     htmlFor={`exact-${member.id}`}
-                    className="text-sm text-ink"
+                    className="min-w-0 flex-1 truncate text-sm text-ink"
                   >
                     {member.name}
                     {member.id === currentUserId && (
@@ -264,7 +264,7 @@ export function CreateExpenseForm({
                     type="text"
                     inputMode="decimal"
                     placeholder="0"
-                    className="tabular-money w-36 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-right text-sm text-ink placeholder:text-ink-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="tabular-money w-28 shrink-0 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-right text-sm text-ink placeholder:text-ink-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:w-36"
                   />
                 </div>
               ))}
