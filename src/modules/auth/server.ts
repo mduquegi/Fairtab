@@ -6,7 +6,25 @@ import { db } from "@/lib/db";
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
+const resolvedBaseUrl =
+  process.env.BETTER_AUTH_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
+const trustedVercelOrigins = [
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : null,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+].filter((origin): origin is string => Boolean(origin));
+
 export const auth = betterAuth({
+  baseURL: resolvedBaseUrl,
+  trustedOrigins:
+    trustedVercelOrigins.length > 0 ? trustedVercelOrigins : undefined,
   database: prismaAdapter(db, {
     provider: "postgresql",
   }),
