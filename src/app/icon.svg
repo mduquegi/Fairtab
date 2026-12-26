@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221e1a" />
+      <stop offset="100%" stop-color="#12100e" />
+    </linearGradient>
+    <linearGradient id="goldTop" x1="14" y1="14" x2="50" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0cba1" />
+      <stop offset="100%" stop-color="#c9935f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base redondeada oscura con borde de laton -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#d4a373" stroke-opacity="0.45" stroke-width="2" />
+
+  <!-- Losa inferior (Bronce) -->
+  <path d="M32 35L50 44L32 53L14 44L32 35Z" fill="#7d6047" />
+  <!-- Losa central (Marfil calido en equilibrio) -->
+  <path d="M32 24.5L50 33.5L32 42.5L14 33.5L32 24.5Z" fill="#f2ece1" fill-opacity="0.92" />
+  <!-- Losa superior (Laton brillante con anillo central) -->
+  <path d="M32 13L50 22L32 31L14 22L32 13Z" fill="url(#goldTop)" />
+  <ellipse cx="32" cy="22" rx="5.5" ry="2.8" stroke="#161310" stroke-opacity="0.65" stroke-width="1.6" />
+</svg>
