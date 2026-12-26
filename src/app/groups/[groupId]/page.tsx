@@ -107,7 +107,14 @@ async function GroupDetailContent({
             </span>
           </div>
 
-          <SignOutButton />
+          <div className="flex items-center gap-3">
+            {session.user.isDemo && (
+              <span className="rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+                Sesión Demo
+              </span>
+            )}
+            <SignOutButton />
+          </div>
         </div>
       </header>
 

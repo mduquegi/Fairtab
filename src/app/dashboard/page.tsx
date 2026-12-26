@@ -34,6 +34,11 @@ async function DashboardContent() {
           </Link>
 
           <div className="flex items-center gap-3.5">
+            {session.user.isDemo && (
+              <span className="rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+                Sesión Demo
+              </span>
+            )}
             <div className="hidden items-center gap-2.5 sm:flex">
               <UserAvatar name={session.user.name} tone="accent" size="sm" />
               <span className="text-sm text-ink-muted">
