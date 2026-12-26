@@ -15,11 +15,14 @@
   "dependencies": {
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "better-auth": "^1.7.32",
     "dotenv": "^18.0.10",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "three": "^0.188.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -27,6 +30,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "prisma": "^7.10.1",
