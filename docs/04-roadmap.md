@@ -47,4 +47,4 @@
 - [x] Crear script de datos de ejemplo (*seed*) y botón **"Probar Modo Demo"** sin registro para reclutadores.
 - [x] Revisar diseño *responsive* en pantallas de celular y estados de carga/error.
 - [x] Redactar el `README.md` público con capturas/GIF y enlaces a nuestra carpeta `docs/`.
-- [ ] Desplegar gratis en **Vercel** y probar la URL pública final.
+- [x] Desplegar gratis en **Vercel** y probar la URL pública final (`https://fairtab-six.vercel.app`).
