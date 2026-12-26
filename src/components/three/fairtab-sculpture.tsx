@@ -56,10 +56,10 @@ export function FairtabSculpture({
   const { viewport } = useThree();
   const isWide = viewport.width >= 4.8;
 
-  // Escala proporcional en celulares para que quepa completo con margen lateral
+  // Escala proporcional en celulares para que las 3 fichas quepan completas con aire lateral
   const targetRootScale = isWide
     ? 1
-    : Math.min(0.6, Math.max(0.46, viewport.width * 0.24));
+    : Math.min(0.5, Math.max(0.42, viewport.width * 0.22));
 
   useFrame((state, delta) => {
     const rawScroll = scrollProgressRef.current ?? 0;
@@ -93,12 +93,12 @@ export function FairtabSculpture({
         balancePhase
       );
 
-      // En movil lo ubicamos en la mitad inferior (-0.72 -> -0.25 -> -0.38) para no chocar con el header ni el titulo
+      // En movil: inicia arriba en su palco libre (+0.76) y baja al centro (+0.08) en las ventanas de scroll
       const targetY = isWide
         ? THREE.MathUtils.lerp(0.05, -0.32, balancePhase)
         : THREE.MathUtils.lerp(
-            THREE.MathUtils.lerp(-0.72, -0.22, splitPhase),
-            -0.38,
+            THREE.MathUtils.lerp(0.76, 0.08, splitPhase),
+            0.12,
             balancePhase
           );
 
@@ -147,7 +147,7 @@ export function FairtabSculpture({
       );
     }
 
-    const balancedSpread = isWide ? 1.42 : 1.12;
+    const balancedSpread = isWide ? 1.42 : 0.98;
 
     tokenRefs.current.forEach((tokenGroup, index) => {
       if (!tokenGroup) return;
@@ -155,7 +155,7 @@ export function FairtabSculpture({
       const offsetIndex = 1 - index;
 
       const stackedY = offsetIndex * 0.25;
-      const dividedY = offsetIndex * 0.82;
+      const dividedY = offsetIndex * (isWide ? 0.82 : 0.72);
       const dividedZ = offsetIndex * 0.28;
       const balancedX = -offsetIndex * balancedSpread;
 
