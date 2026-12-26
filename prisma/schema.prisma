@@ -1,0 +1,167 @@
+// Esquema principal de Base de Datos — FairTab
+// Traduce el diagrama de docs/02-modelo-de-datos.md a tablas reales de PostgreSQL
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// ENUMS (Valores permitidos por PostgreSQL)
+// ==========================================
+
+enum GroupRole {
+  ADMIN
+  MEMBER
+}
+
+enum BillingCycle {
+  MONTHLY
+  YEARLY
+}
+
+enum ExpenseCategory {
+  HOUSING
+  FOOD
+  SUBSCRIPTION
+  ENTERTAINMENT
+  UTILITIES
+  OTHER
+}
+
+enum SplitType {
+  EQUAL
+  EXACT
+}
+
+// ==========================================
+// MODELOS (Las 7 tablas de nuestro dominio)
+// ==========================================
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  isDemo        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  memberships         GroupMember[]
+  subscriptionsPaid   Subscription[] @relation("SubscriptionPayer")
+  expensesPaid        Expense[]      @relation("ExpensePayer")
+  expenseSplits       ExpenseSplit[]
+  settlementsSent     Settlement[]   @relation("SettlementSender")
+  settlementsReceived Settlement[]   @relation("SettlementReceiver")
+
+  @@map("users")
+}
+
+model Group {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  currency    String   @default("USD")
+  inviteCode  String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  members       GroupMember[]
+  subscriptions Subscription[]
+  expenses      Expense[]
+  settlements   Settlement[]
+
+  @@map("groups")
+}
+
+model GroupMember {
+  id       String    @id @default(cuid())
+  groupId  String
+  userId   String
+  role     GroupRole @default(MEMBER)
+  joinedAt DateTime  @default(now())
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Evita que un mismo usuario se una dos veces al mismo grupo
+  @@unique([groupId, userId])
+  @@map("group_members")
+}
+
+model Subscription {
+  id              String       @id @default(cuid())
+  groupId         String
+  paidById        String
+  name            String
+  amountCents     Int
+  billingCycle    BillingCycle @default(MONTHLY)
+  billingDay      Int
+  nextBillingDate DateTime
+  isActive        Boolean      @default(true)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  group    Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  paidBy   User      @relation("SubscriptionPayer", fields: [paidById], references: [id])
+  expenses Expense[]
+
+  @@map("subscriptions")
+}
+
+model Expense {
+  id             String          @id @default(cuid())
+  groupId        String
+  paidById       String
+  subscriptionId String?
+  title          String
+  category       ExpenseCategory @default(OTHER)
+  amountCents    Int
+  splitType      SplitType       @default(EQUAL)
+  expenseDate    DateTime        @default(now())
+  createdAt      DateTime        @default(now())
+
+  group        Group          @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  paidBy       User           @relation("ExpensePayer", fields: [paidById], references: [id])
+  // Si se borra la suscripcion plantilla, el gasto historico se conserva (SetNull)
+  subscription Subscription?  @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  splits       ExpenseSplit[]
+
+  @@index([groupId, expenseDate])
+  @@map("expenses")
+}
+
+model ExpenseSplit {
+  id          String @id @default(cuid())
+  expenseId   String
+  userId      String
+  amountCents Int
+
+  expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@unique([expenseId, userId])
+  @@map("expense_splits")
+}
+
+model Settlement {
+  id          String   @id @default(cuid())
+  groupId     String
+  fromUserId  String
+  toUserId    String
+  amountCents Int
+  note        String?
+  paidAt      DateTime @default(now())
+
+  group    Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  fromUser User  @relation("SettlementSender", fields: [fromUserId], references: [id])
+  toUser   User  @relation("SettlementReceiver", fields: [toUserId], references: [id])
+
+  @@index([groupId, paidAt])
+  @@map("settlements")
+}
