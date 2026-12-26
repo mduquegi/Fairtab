@@ -33,9 +33,9 @@
 - [x] Módulo de **Suscripciones recurrentes**: registrar plantilla mensual/anual y generar su cobro en gastos.
 
 ## Etapa 5: Balances, Liquidaciones y Gráficas
-- [ ] Implementar el cálculo del **Balance Neto** por miembro dentro del grupo (*quién debe a quién*).
-- [ ] Módulo de **Liquidaciones (`Settlements`)**: botón *"Saldar cuenta"* para registrar transferencias entre compañeros.
-- [ ] Gráfica limpia de distribución de gastos por categoría en el dashboard del grupo.
+- [x] Implementar el cálculo del **Balance Neto** por miembro dentro del grupo (*quién debe a quién*).
+- [x] Módulo de **Liquidaciones (`Settlements`)**: botón *"Saldar cuenta"* para registrar transferencias entre compañeros.
+- [x] Gráfica limpia de distribución de gastos por categoría en el dashboard del grupo.
 
 ## Etapa 6: Experiencia 3D con Three.js (Landing Page estilo Oryzo)
 > *Nota de orden:* Construimos la escena 3D después de tener el motor funcional para que, al terminar la portada, el botón de entrada lleve directamente a una aplicación real y viva.
